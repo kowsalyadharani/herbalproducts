@@ -1,0 +1,38 @@
+
+.category {
+    background-color:  #4CAF50;
+    padding: 10px;
+    height:30px;
+    width:200px;
+  }
+  
+  .category ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color:  #4CAF50;
+    display: inline-block;
+    
+    text-align: center;
+  
+  }
+  
+  .category li {
+    padding: 5px 40px;
+    color: white;
+    width:120px;
+    
+  }
+  
+  .category li a {
+    color: white;
+    text-decoration: none;
+  }
+  
+   .category li:hover {
+    background-color: #555;
+  }
+
+  .category{
+    z-index: 1;
+  }
