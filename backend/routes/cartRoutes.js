@@ -37,7 +37,7 @@ router.post('/add-to-cart', async (req, res) => {
 
 // Get user's cart
 router.get('/:userName', async (req, res) => {
-    const { userName } = req.body;
+    const { userName } = req.params;
     
     if (!mongoose.Types.ObjectId.isValid(userName)) {
         return res.status(400).json({ message: 'Invalid User ID' });

@@ -38,6 +38,7 @@ import React, { useState } from 'react';
 import './Account.css';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { useUser } from "../context/UserContext";
 
 const Register = () => {
     const [username, setUsername] = useState('');
@@ -45,6 +46,7 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
   const [error, setError] = useState('');
+   const { setUserId } = useUser();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -62,11 +64,31 @@ const Register = () => {
 
     //axios.post( `${import.meta.env.REACT_APP_API_URL}/auth/signup`, { username, email, password })
     axios.post( "/auth/signup", { username, email, password })
-      .then((result) => {
-        console.log('Signup success:', result);
-        navigate('/')
-        alert('Login sucessfully');
-      })
+      // .then((result) => {
+      //   console.log('Signup success:', result);
+      //   navigate('/')
+      //   alert('Login sucessfully');
+      // })
+       
+       .then((result) => {
+  const userId =
+    result.data?.userId;
+
+  if (!userId) {
+    alert("User ID not received");
+    return;
+  }
+
+  localStorage.setItem("userId", userId);
+  setUserId(userId);
+
+  alert("Registered Successfully");
+
+  navigate("/");
+})
+
+
+
     .catch((err) =>  {
         setError(err.response?.data?.message || 'Signup failed');
         console.log(err);

@@ -58,17 +58,25 @@
 
 
 import React, { useState , useContext} from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
 import './category.css';
 import './App.css';
 import { CartContext } from './CartContext';
-
+import { useUser } from './context/UserContext';
 
 
 const Navbar = ({ searchTerm, setSearchTerm }) => {
   const [showMenu, setShowMenu] = useState(false);
   const { cart } = useContext(CartContext);
 
+  const { userId, logout } = useUser();   
+  const navigate = useNavigate();  
+
+ const handleLogout = () => {
+    logout();               // clears userId
+    localStorage.clear();   // removes token & username
+    navigate('/account');   // go to login page
+  };
 
   return (
     <div className="navComponent">
@@ -114,8 +122,20 @@ const Navbar = ({ searchTerm, setSearchTerm }) => {
           {cart.length > 0 && (
               <span className="cart-badge">{cart.length}</span> 
             )}</li></Link>
-        <Link to="/account"><li className="listItem">Login</li></Link>
-        <Link to="/profile"><li className="listItem">My Account</li></Link>
+
+       {/* <Link to="/account"><li className="listItem">Login</li></Link>
+        <Link to="/profile"><li className="listItem">My Account</li></Link> */}
+
+   {userId ? (
+  <>
+    {/* <Link to="/profile">
+      <li className="listItem">My Account</li>
+    </Link> */}
+  <li className="listItem" onClick={handleLogout}  style={{ cursor: 'pointer' }} > {userId} Logout </li>
+  </>
+) : (
+  <Link to="/account"> <li className="listItem">Login</li> </Link>
+)}
       </ul>
     </div>
   );

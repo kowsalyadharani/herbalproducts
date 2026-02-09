@@ -48,6 +48,7 @@ const Account = () => {
       .then((result) => {
         if (result.data.token && result.data.user) {
           localStorage.setItem('authToken', result.data.token);
+           localStorage.setItem('userId', result.data.user._id); 
           localStorage.setItem('username', result.data.user.username);
           setUserId(result.data.user._id);
           navigate('/');

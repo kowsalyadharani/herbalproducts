@@ -23,36 +23,45 @@
 
 // export default ProductDetails;
 
-import React, { useContext } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { products } from './Home'; 
-import { CartContext } from '../CartContext'; 
 
-const ProductDetails = () => {
-  const { id } = useParams();
+
+
+
+
+
+ import React, { useContext } from 'react';
+ import { useParams, useNavigate } from 'react-router-dom';
+ import { products } from './Home'; 
+ import { CartContext } from '../CartContext'; 
+
+ const ProductDetails = () => {
+   const { id } = useParams();
   const navigate = useNavigate();
-  const { addToCart } = useContext(CartContext);
+   const { addToCart } = useContext(CartContext);
 
   const product = products.find(p => p.id === id); // IDs are strings in your data
 
-  if (!product) {
+   if (!product) {
     return <h2>Product not found</h2>;
   }
 
-  const handleAddToCart = () => {
+   const handleAddToCart = () => {
     addToCart(product);
-    navigate('/cart'); 
+     navigate('/cart'); 
   };
 
-  return (
-    <div>
-      <h1>{product.name}</h1>
+   return (
+     <div>
+       <h1>{product.name}</h1>
       <img src={product.image} alt={product.name} width="300" />
       <h3>{product.description}</h3>
       <h2>{product.price}</h2>
       <button onClick={handleAddToCart}>Add to Cart</button>
-    </div>
-  );
-};
+     </div>
+   );
+ };
 
-export default ProductDetails;
+ export default ProductDetails;
+
+
+
